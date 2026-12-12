@@ -1,0 +1,31 @@
+[package]
+name = "mti-d2"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "MTI/D2 authenticated key agreement and MTI-based KEMs on elliptic curves (research implementation)"
+license = "MIT"
+readme = "README.md"
+keywords = ["cryptography", "key-exchange", "elliptic-curve", "mti", "kem"]
+categories = ["cryptography"]
+
+[features]
+default = ["gost"]
+# GOST R 34.11-2012 (Streebog), GOST R 34.12-2015 (Kuznyechik) symmetric suite.
+gost = ["dep:streebog", "dep:kuznyechik"]
+
+[dependencies]
+p256 = { version = "0.13", features = ["arithmetic"] }
+sha2 = "0.10"
+hmac = "0.12"
+aes = "0.8"
+ctr = "0.9"
+cmac = "0.7"
+streebog = { version = "0.10", optional = true }
+kuznyechik = { version = "0.8", optional = true }
+rand_core = { version = "0.6", features = ["getrandom"] }
+subtle = "2.5"
+zeroize = "1.7"
+
+[dev-dependencies]
+hex = "0.4"
